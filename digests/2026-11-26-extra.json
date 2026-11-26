@@ -1,0 +1,80 @@
+{
+  "digest": "2026-11-26",
+  "items": [
+    {
+      "topic": "Behaviour & attendance",
+      "type": "Report",
+      "title": "Pupil wellbeing and persistent absence: views of pupils, parents and school staff",
+      "source": "National Foundation for Educational Research (NFER)",
+      "published": "2026-07-23",
+      "url": "https://www.nfer.ac.uk/publications/pupil-wellbeing-and-persistent-absence-understanding-the-views-of-pupils-parents-and-carers-and-school-staff/",
+      "summary": "An initial NFER study of ten schools explores whether falling pupil wellbeing is contributing to persistent absence, drawing on the views of staff, pupils and parents.",
+      "findings": [
+        "Participants widely saw declining wellbeing as a major driver of falling attendance, with online bullying linked to social media given as a key example.",
+        "Pupils regarded poor wellbeing and mental health as valid reasons to be absent, and the relationship runs both ways: staying away can bring short-term relief but can entrench poor wellbeing and non-attendance.",
+        "Parents and carers pointed to the rising cost of term-time holidays and falling pupil mental health as drivers.",
+        "Attendance was described as shaped by interconnected pupil, school, family and local factors.",
+        "Relationships with staff were seen as having more impact than any specific intervention, and fines for non-attendance were generally seen as unhelpful."
+      ],
+      "evidence": "Qualitative study based on 10 school case studies (interviews and focus groups), so it shows perceptions and patterns rather than how common they are. The page I read does not give participant numbers or the formal recommendations.",
+      "sowhat": "Supports treating attendance and wellbeing together and prioritising relationships with pupils and families, though it is a small, early study."
+    },
+    {
+      "topic": "Behaviour & attendance",
+      "type": "Survey / analysis",
+      "title": "Pupil attendance in schools: 2025/26 academic year statistics",
+      "source": "Department for Education",
+      "published": "2026-08-06",
+      "url": "https://explore-education-statistics.service.gov.uk/find-statistics/pupil-attendance-in-schools/2026-week-29-end-of-25-26-ay",
+      "summary": "DfE's end-of-year attendance figures show overall absence slightly up on 2024/25, with persistent absence far lower in primary schools than in secondary or special schools.",
+      "findings": [
+        "Overall absence was 6.93% (attendance 93.07%), up 0.06 percentage points on 2024/25 and 0.28 points lower than 2023/24.",
+        "Persistent absence was 19.05%, up 0.35 points on 2024/25 (18.7%) and 1.61 points lower than 2023/24.",
+        "Persistent absence by phase: primary 13.90%, secondary 24.21%, special 36.25%.",
+        "Overall absence by phase: primary 5.31%, secondary 8.57%, special 13.19%."
+      ],
+      "evidence": "Official statistics from school registers (96% of schools responded on the latest day), so national figures are estimates. The release says rates can fall by about 1 percentage point as registers are updated, and notes an exceptional heatwave in the week of 22 June 2026. Last updated 24 September 2026.",
+      "sowhat": "A national benchmark for your own school's persistent absence figure, which is worth comparing against the primary rate rather than the all-school one."
+    },
+    {
+      "topic": "Assessment & feedback",
+      "type": "Trial / evaluation",
+      "title": "Focus4TAPS (second trial): primary science teaching and assessment CPD shows no overall gain",
+      "source": "Education Endowment Foundation (evaluated by NatCen)",
+      "published": "2026-11",
+      "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/focus4taps-2024-25-trial",
+      "summary": "A large EEF trial of a professional development programme for teaching and assessing primary science found no additional progress overall.",
+      "findings": [
+        "5,142 pupils in 260 schools took part.",
+        "Overall impact on science attainment was 0 additional months' progress (effect size 0.03), with a moderate-to-high security rating.",
+        "For pupils eligible for free school meals the estimate was about +1 month (effect size 0.07), but evaluators advise caution as it rests on a smaller group and they are less sure the programme caused it.",
+        "The programme gives two teachers per school three days of training plus classroom tasks and materials, focusing on scientific enquiry and reasoning."
+      ],
+      "evidence": "Effectiveness trial with a moderate-to-high security rating. The page says an earlier EEF trial of the programme reported gains in science attainment (details not read). Publication date shown only as completed November 2026.",
+      "sowhat": "A reminder that promising CPD does not always replicate at scale; useful context if your school is weighing subject-specific CPD."
+    },
+    {
+      "topic": "Curriculum & pedagogy",
+      "type": "Report",
+      "title": "Curriculum and Assessment Review: final report (primary assessment and curriculum)",
+      "source": "Independent review chaired by Professor Becky Francis, published by DfE",
+      "published": "2025-11",
+      "url": "https://www.gov.uk/government/publications/curriculum-and-assessment-review-final-report",
+      "more": [
+        {
+          "label": "Chartered College summary",
+          "url": "https://chartered.college/news-blogs/curriculum-and-assessment-review-you-said-they-responded/"
+        }
+      ],
+      "summary": "The independent review of England's curriculum, assessment and qualifications published its final report in November 2025, with the government responding separately; for primary it recommended some detailed assessment changes but no major reform.",
+      "findings": [
+        "The review was chaired by Professor Becky Francis and covers the curriculum, assessment and qualifications system in England.",
+        "The Chartered College's summary says it recommended some detailed changes to primary school assessment but no major reform.",
+        "Primary assessment arrangements for 2025 to 2026 were stated to remain unchanged, with further information to follow on implementing recommendations.",
+        "The government published a response alongside the final report."
+      ],
+      "evidence": "I read the gov.uk landing page and secondary summaries from search results, not the full report, so detail on specific primary recommendations is not covered. Sources give 4 or 5 November 2025 as the publication date.",
+      "sowhat": "Read the primary section of the full report and the government response before planning changes; this summary only shows the direction of travel."
+    }
+  ]
+}
