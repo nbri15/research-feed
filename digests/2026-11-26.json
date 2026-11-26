@@ -1,0 +1,150 @@
+{
+  "digest": "2026-11-26",
+  "items": [
+    {
+      "topic": "Adaptive teaching & inclusion",
+      "type": "Guidance",
+      "title": "EEF Guide to Inclusive Teaching",
+      "source": "Education Endowment Foundation",
+      "published": "2026-07",
+      "url": "https://educationendowmentfoundation.org.uk/news/classroom-practice-key-to-inclusive-teaching",
+      "more": [
+        {
+          "label": "Tes coverage",
+          "url": "https://www.tes.com/magazine/news/general/send-inclusion-eef-research-experts-warn-against-ineffective-teaching-adaptations"
+        }
+      ],
+      "summary": "A structured, evidence-informed guide for mainstream schools on supporting pupils with additional needs while strengthening teaching for everyone. Its central message is that strong everyday teaching comes first and adaptations should be chosen carefully.",
+      "findings": [
+        "Strong everyday teaching is the foundation: explicit instruction, effective feedback, scaffolding that gradually builds independence, positive relationships and calm, predictable classrooms.",
+        "Done consistently, these universal practices reduce (but do not remove) the need for targeted support.",
+        "More adaptations does not automatically mean more learning: some adaptations lower cognitive demand or expectations, or limit independence and deep thinking.",
+        "Effective adaptations usually make good teaching more intense rather than changing what it is.",
+        "Two linked parts: universal approaches for all pupils, then adaptations and additional support (small groups, one-to-one, targeted interventions) where needed."
+      ],
+      "evidence": "Evidence-informed guidance rather than a new trial, so there is no single effect size. EEF also released scenario-based CPD materials to go with it.",
+      "sowhat": "A useful check on whether \"adaptive teaching\" in your school means adapting how you teach or quietly lowering the task. Tes and EEF coverage say schools are expected to publish an inclusion strategy by the end of 2026."
+    },
+    {
+      "topic": "Maths",
+      "type": "Trial / evaluation",
+      "title": "Mathematical Reasoning (Year 2): about one extra month of progress in an EEF trial",
+      "source": "EEF / NFER (reported by Tes)",
+      "published": "2026-09-16",
+      "url": "https://www.tes.com/magazine/news/primary/play-based-learning-helps-boost-maths-ks1-finds-study",
+      "summary": "A large randomised trial found that replacing one maths lesson a week with a Mathematical Reasoning session (discussion, practical materials and games) gave Year 2 pupils roughly an extra month of progress compared with usual teaching.",
+      "findings": [
+        "6,291 pupils in 238 schools; run by NFER, with the programme developed at the University of Oxford.",
+        "Schools swapped one weekly maths lesson for a session over three months.",
+        "About one extra month of progress overall, and about two months for pupils eligible for free school meals.",
+        "Sessions used whole-class talk and hands-on materials where pupils predict, calculate and explain; the class then split, with some pupils taught further and others playing maths games on computers supervised by a TA."
+      ],
+      "evidence": "Randomised controlled trial; EEF rated confidence in the findings as high. The effect is modest, it covers Year 2 only, and the source I read gives no detail on the free-school-meal subgroup.",
+      "sowhat": "Suggests predict-calculate-explain routines plus short games can add to KS1 maths at the cost of one lesson a week. It is not evidence for older year groups."
+    },
+    {
+      "topic": "Maths",
+      "type": "Trial / evaluation",
+      "title": "TEEMUP: early maths CPD improves maths and self-regulation in Reception and Year 1",
+      "source": "University of Oxford / University of York evaluation, funded by EEF",
+      "published": "2025-12-05",
+      "url": "https://www.education.ox.ac.uk/news/evaluation-study-shows-teemup-strengthens-early-mathematics-and-self-regulation/",
+      "summary": "An evaluation across 93 primary schools found a teacher professional development programme improved early maths and self-regulation, with the biggest maths gains for disadvantaged pupils.",
+      "findings": [
+        "Maths: about one extra month of progress overall, rising to about two months for disadvantaged pupils.",
+        "Self-regulation: roughly two to four months of additional progress.",
+        "In Reception the maths gain was about four months, and EYFS Profile results improved by about two months.",
+        "The programme is substantial: two full days and eight half days of workshops, plus mentoring and at least three coach visits to school."
+      ],
+      "evidence": "Evaluation trial of 93 schools led by York and funded by EEF. The page I read does not describe the trial design in detail, so check the full EEF report for its security rating before quoting.",
+      "sowhat": "Points to sustained, coached professional development on how children learn early number as a route to gains, especially for disadvantaged pupils. Note how intensive it is compared with one-off training."
+    },
+    {
+      "topic": "Pupil Premium & disadvantage",
+      "type": "Survey / analysis",
+      "title": "What schools say are the biggest barriers for disadvantaged pupils (about 1,250 Pupil Premium strategy statements)",
+      "source": "Education Endowment Foundation (analysis by Verian)",
+      "published": "2026",
+      "url": "https://educationendowmentfoundation.org.uk/news/schools-identify-key-challenge-for-disadvantaged-pupils",
+      "summary": "An AI-assisted analysis of published Pupil Premium strategy statements shows literacy and attendance are the barriers schools name most often, and tuition and targeted literacy support are their most common responses.",
+      "findings": [
+        "Sample: about 1,250 published statements from a representative set of primary and secondary schools in England.",
+        "Literacy was named as a key challenge by 91% of schools; attendance by 83% (89% in schools with more disadvantaged pupils, 74% in those with fewer).",
+        "Primaries were more likely than secondaries to cite wellbeing and mental health (82% vs 63%); secondaries were more likely to cite attendance (92% vs 83%).",
+        "Common responses: tuition (98% of schools), targeted English and literacy interventions (97%) and staff training (92%). Primaries more often funded teaching assistants and family support.",
+        "The EEF was the most cited source of evidence (93% of schools)."
+      ],
+      "evidence": "Descriptive analysis of what schools wrote in their own statements, processed with an AI model. It shows what schools say they do, not what works. Exact publication date was not stated on the page.",
+      "sowhat": "A national benchmark to hold your own strategy statement up against. EEF notes schools preparing their next statement have until 31 December."
+    },
+    {
+      "topic": "Pupil Premium & disadvantage",
+      "type": "Guidance",
+      "title": "EEF Guide to the Pupil Premium (updated for 2026)",
+      "source": "Education Endowment Foundation",
+      "published": "2026",
+      "url": "https://educationendowmentfoundation.org.uk/evidence-summaries/pupil-premium-guide/",
+      "summary": "The EEF has refreshed its guide to planning Pupil Premium spending, adding new case studies, videos and a tool for reflection and monitoring.",
+      "findings": [
+        "Updated for 2026 with case studies, videos and a reflection and monitoring tool.",
+        "The guide page quotes 2026-27 funding of £1,550 per eligible primary pupil and £1,100 per eligible secondary pupil.",
+        "It cites a 19-month attainment gap between disadvantaged pupils and peers by the end of secondary school."
+      ],
+      "evidence": "Guidance, not new research. Funding figures are as shown on the EEF page; check the DfE grant conditions before relying on them.",
+      "sowhat": "The reflection and monitoring tool may be a handy structure for reviewing a strategy mid-year."
+    },
+    {
+      "topic": "Pupil Premium & disadvantage",
+      "type": "Report",
+      "title": "EPI Annual Report 2026: the disadvantage gap in 2025",
+      "source": "Education Policy Institute",
+      "published": "2026",
+      "url": "https://epi.org.uk/annual-report-es-2026",
+      "summary": "EPI's annual tracker finds the disadvantage gap remains above its 2019 level at both key stage 2 and GCSE, with sharp differences between regions.",
+      "findings": [
+        "Key stage 2: the gap was 10.0 months of learning in 2025, up from 9.2 months in 2019 and unchanged from 2024.",
+        "GCSE: the gap was 19.0 months in 2025, up from 18 months in 2019 (18.8 in 2024).",
+        "London had the smallest GCSE gap (10.8 months) but its gap grew more than any other region between 2024 and 2025.",
+        "The West Midlands had the second-smallest gap at every phase and was the only region whose key stage 2 gap narrowed since 2019.",
+        "The South East and South West saw some of the largest widening at key stage 2 since 2019."
+      ],
+      "evidence": "Analysis of national data (2025 results) by a respected think tank. Figures are taken from the report summary page; check the full report before quoting. Exact publication date was not stated.",
+      "sowhat": "Useful context for why the gap persists after the pandemic, and for how much regional variation there is."
+    },
+    {
+      "topic": "Leadership & workforce",
+      "type": "Survey / analysis",
+      "title": "Sustainable School Leadership UK Survey Report 2025",
+      "source": "Universities of Warwick and Nottingham (ESRC-supported)",
+      "published": "2025-09-15",
+      "url": "https://warwick.ac.uk/news/pressreleases/action_needed_as",
+      "summary": "The largest UK survey of school leaders to date reports high strain, with many leaders feeling underprepared for headship and valuing mentoring and peer networks above formal qualifications.",
+      "findings": [
+        "Over 1,600 school leaders across England, Scotland and Northern Ireland took part.",
+        "Almost half of senior leaders said they feel burned out often.",
+        "About 15% of headteachers plan to leave early; most intend to stay for the next few years.",
+        "Leaders' time goes mostly on administration, safeguarding, staffing and compliance, leaving little for curriculum and teaching improvement.",
+        "Half of deputy heads and vice principals said they would consider headship.",
+        "Many felt underprepared when they started as head; informal learning, mentoring and peer networks were rated above formal qualifications."
+      ],
+      "evidence": "Large self-report survey, so it shows leaders' perceptions rather than causes. Sample is leaders who chose to respond.",
+      "sowhat": "Worth knowing if you are thinking about leadership routes: leaders themselves say mentoring and networks mattered more than formal qualifications."
+    },
+    {
+      "topic": "Adaptive teaching & inclusion",
+      "type": "Systematic review",
+      "title": "Adaptive learning, instruction and teaching in schools: a systematic review",
+      "source": "Bach, Hofer & Bichler (Learning and Instruction)",
+      "published": "2025",
+      "url": "https://epub.ub.uni-muenchen.de/129142/1/1-s2.0-S1041608025001578-main.pdf",
+      "summary": "A review of the research on adaptive teaching in schools finds most studies are in primary schools and in maths, and points to under-researched areas.",
+      "findings": [
+        "69 publications were identified after double-screening 555 empirical articles published between 2018 and 2022.",
+        "Most research took place in elementary (primary) schools, particularly in maths.",
+        "The authors highlight under-explored areas and offer an implementation model for adaptive teaching."
+      ],
+      "evidence": "Summary based on the abstract and opening pages only; I have not read the full paper, so details of the model and the review's conclusions are not covered here.",
+      "sowhat": "Helpful if you want the academic evidence base behind the term. It suggests evidence is thickest for primary maths and thinner elsewhere."
+    }
+  ]
+}

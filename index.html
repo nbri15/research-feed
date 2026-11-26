@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Feed</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1d2433;--mute:#667085;--line:#dfe3ec;--accent:#2f5bea}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+h1{font-size:1.25rem;margin:0}
+.sub{font-size:.8rem;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px;color:var(--ink)}
+.btn:hover{background:#eef1f8}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:#b42318}
+.btn.sm{padding:4px 9px;font-size:.82rem}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;max-width:1300px;margin:0 auto;padding:16px 20px 50px}
+nav{position:sticky;top:78px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav .navbtn{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;color:var(--ink)}
+nav .navbtn:hover{background:#e8ecf5}
+nav .navbtn.on{background:var(--accent);color:#fff}
+nav .dot{width:10px;height:10px;border-radius:50%;flex:none}
+nav .nm{flex:1}
+nav .ct{font-size:.75rem;background:rgba(0,0,0,.08);border-radius:999px;padding:1px 8px}
+nav .navbtn.on .ct{background:rgba(255,255,255,.25)}
+nav hr{width:100%;border:0;border-top:1px solid var(--line);margin:8px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;width:100%}
+.bar select{width:auto}
+.chk{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:.85rem;color:var(--mute);white-space:nowrap}
+.chk input{width:auto}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.item.unread{border-left:5px solid var(--accent)}
+.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
+.pill{border-radius:999px;padding:2px 10px;font-weight:600;font-size:.75rem}
+.tag{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.75rem}
+.star{margin-left:auto;border:0;background:none;font-size:1.3rem;line-height:1;color:#c3c9d6}
+.star.on{color:#f59e0b}
+.item h3{margin:6px 0 2px;font-size:1.08rem;cursor:pointer}
+.item h3:hover{text-decoration:underline}
+.meta{font-size:.82rem;color:var(--mute)}
+.summary{margin:8px 0 0}
+.more{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.more ul{margin:4px 0 0;padding-left:20px}
+.more li{margin-bottom:3px}
+.box{background:#f8f9fc;border-radius:10px;padding:9px 12px;font-size:.92rem}
+.box b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px}
+.box.caveat{background:#fff7e6}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts select{width:auto;padding:4px 8px;font-size:.85rem}
+a.open{color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:5px 10px}
+a.open:hover{background:#eef3ff}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,20,35,.5)}
+.dh{padding:16px 20px;background:#eef1f8}.dh h3{margin:0}
+.db{padding:16px 20px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:70vh}
+.df{padding:12px 20px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mute)}
+textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trow{display:grid;grid-template-columns:1fr 56px auto;gap:6px;align-items:center}
+input[type=color]{padding:2px;height:36px}
+.muted{color:var(--mute);font-size:.88rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:90vw}
+#toast.show{opacity:1}
+@media(max-width:820px){.layout{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap}nav hr{display:none}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Research Feed</h1><div class="sub" id="sub"></div></div>
+  <div class="tools">
+    <button class="btn primary" id="bAdd">+ Add item</button>
+    <button class="btn" id="bImport">⬆ Import digest</button>
+    <button class="btn" id="bCopy" title="Download a copy of this page with your feed inside it">💾 Save copy</button>
+    <button class="btn" id="bTopics">⚙ Topics</button>
+  </div>
+</header>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+
+<script id="seed" type="application/json">null</script>
+<script id="app">
+'use strict';
+const SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;   // pristine page for "Save copy"
+const KEY = 'researchFeed.v1';
+const PALETTE = ['#3b82f6','#10b981','#f97316','#a855f7','#ef4444','#eab308','#06b6d4','#ec4899','#84cc16','#64748b'];
+const TYPES = ['Guidance','Trial / evaluation','Survey / analysis','Systematic review','Report','Practice / blog','Other'];
+const clone = o => JSON.parse(JSON.stringify(o));
+const $ = (s,r=document)=>r.querySelector(s);
+function el(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){
+    if(k==='class') e.className=v; else if(k==='style') e.style.cssText=v;
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2),v);
+    else if(v!==false && v!=null) e.setAttribute(k, v===true?'':v);
+  }
+  for(const kid of kids.flat()){ if(kid==null||kid===false) continue; e.append(kid.nodeType?kid:document.createTextNode(kid)); }
+  return e;
+}
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),3600); }
+function ink(hex){ const n=parseInt(hex.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))>165?'#111827':'#ffffff'; }
+
+/* ---------- first digest (26 Nov 2026) ---------- */
+const FIRST_DIGEST = {digest:'2026-11-26', items:[
+ {topic:'Adaptive teaching & inclusion', type:'Guidance', title:'EEF Guide to Inclusive Teaching', source:'Education Endowment Foundation', published:'2026-07',
+  url:'https://educationendowmentfoundation.org.uk/news/classroom-practice-key-to-inclusive-teaching',
+  more:[{label:'Tes coverage',url:'https://www.tes.com/magazine/news/general/send-inclusion-eef-research-experts-warn-against-ineffective-teaching-adaptations'}],
+  summary:'A structured, evidence-informed guide for mainstream schools on supporting pupils with additional needs while strengthening teaching for everyone. Its central message is that strong everyday teaching comes first and adaptations should be chosen carefully.',
+  findings:['Strong everyday teaching is the foundation: explicit instruction, effective feedback, scaffolding that gradually builds independence, positive relationships and calm, predictable classrooms.','Done consistently, these universal practices reduce (but do not remove) the need for targeted support.','More adaptations does not automatically mean more learning: some adaptations lower cognitive demand or expectations, or limit independence and deep thinking.','Effective adaptations usually make good teaching more intense rather than changing what it is.','Two linked parts: universal approaches for all pupils, then adaptations and additional support (small groups, one-to-one, targeted interventions) where needed.'],
+  evidence:'Evidence-informed guidance rather than a new trial, so there is no single effect size. EEF also released scenario-based CPD materials to go with it.',
+  sowhat:'A useful check on whether "adaptive teaching" in your school means adapting how you teach or quietly lowering the task. Tes and EEF coverage say schools are expected to publish an inclusion strategy by the end of 2026.'},
+ {topic:'Maths', type:'Trial / evaluation', title:'Mathematical Reasoning (Year 2): about one extra month of progress in an EEF trial', source:'EEF / NFER (reported by Tes)', published:'2026-09-16',
+  url:'https://www.tes.com/magazine/news/primary/play-based-learning-helps-boost-maths-ks1-finds-study',
+  summary:'A large randomised trial found that replacing one maths lesson a week with a Mathematical Reasoning session (discussion, practical materials and games) gave Year 2 pupils roughly an extra month of progress compared with usual teaching.',
+  findings:['6,291 pupils in 238 schools; run by NFER, with the programme developed at the University of Oxford.','Schools swapped one weekly maths lesson for a session over three months.','About one extra month of progress overall, and about two months for pupils eligible for free school meals.','Sessions used whole-class talk and hands-on materials where pupils predict, calculate and explain; the class then split, with some pupils taught further and others playing maths games on computers supervised by a TA.'],
+  evidence:'Randomised controlled trial; EEF rated confidence in the findings as high. The effect is modest, it covers Year 2 only, and the source I read gives no detail on the free-school-meal subgroup.',
+  sowhat:'Suggests predict-calculate-explain routines plus short games can add to KS1 maths at the cost of one lesson a week. It is not evidence for older year groups.'},
+ {topic:'Maths', type:'Trial / evaluation', title:'TEEMUP: early maths CPD improves maths and self-regulation in Reception and Year 1', source:'University of Oxford / University of York evaluation, funded by EEF', published:'2025-12-05',
+  url:'https://www.education.ox.ac.uk/news/evaluation-study-shows-teemup-strengthens-early-mathematics-and-self-regulation/',
+  summary:'An evaluation across 93 primary schools found a teacher professional development programme improved early maths and self-regulation, with the biggest maths gains for disadvantaged pupils.',
+  findings:['Maths: about one extra month of progress overall, rising to about two months for disadvantaged pupils.','Self-regulation: roughly two to four months of additional progress.','In Reception the maths gain was about four months, and EYFS Profile results improved by about two months.','The programme is substantial: two full days and eight half days of workshops, plus mentoring and at least three coach visits to school.'],
+  evidence:'Evaluation trial of 93 schools led by York and funded by EEF. The page I read does not describe the trial design in detail, so check the full EEF report for its security rating before quoting.',
+  sowhat:'Points to sustained, coached professional development on how children learn early number as a route to gains, especially for disadvantaged pupils. Note how intensive it is compared with one-off training.'},
+ {topic:'Pupil Premium & disadvantage', type:'Survey / analysis', title:'What schools say are the biggest barriers for disadvantaged pupils (about 1,250 Pupil Premium strategy statements)', source:'Education Endowment Foundation (analysis by Verian)', published:'2026',
+  url:'https://educationendowmentfoundation.org.uk/news/schools-identify-key-challenge-for-disadvantaged-pupils',
+  summary:'An AI-assisted analysis of published Pupil Premium strategy statements shows literacy and attendance are the barriers schools name most often, and tuition and targeted literacy support are their most common responses.',
+  findings:['Sample: about 1,250 published statements from a representative set of primary and secondary schools in England.','Literacy was named as a key challenge by 91% of schools; attendance by 83% (89% in schools with more disadvantaged pupils, 74% in those with fewer).','Primaries were more likely than secondaries to cite wellbeing and mental health (82% vs 63%); secondaries were more likely to cite attendance (92% vs 83%).','Common responses: tuition (98% of schools), targeted English and literacy interventions (97%) and staff training (92%). Primaries more often funded teaching assistants and family support.','The EEF was the most cited source of evidence (93% of schools).'],
+  evidence:'Descriptive analysis of what schools wrote in their own statements, processed with an AI model. It shows what schools say they do, not what works. Exact publication date was not stated on the page.',
+  sowhat:'A national benchmark to hold your own strategy statement up against. EEF notes schools preparing their next statement have until 31 December.'},
+ {topic:'Pupil Premium & disadvantage', type:'Guidance', title:'EEF Guide to the Pupil Premium (updated for 2026)', source:'Education Endowment Foundation', published:'2026',
+  url:'https://educationendowmentfoundation.org.uk/evidence-summaries/pupil-premium-guide/',
+  summary:'The EEF has refreshed its guide to planning Pupil Premium spending, adding new case studies, videos and a tool for reflection and monitoring.',
+  findings:['Updated for 2026 with case studies, videos and a reflection and monitoring tool.','The guide page quotes 2026-27 funding of £1,550 per eligible primary pupil and £1,100 per eligible secondary pupil.','It cites a 19-month attainment gap between disadvantaged pupils and peers by the end of secondary school.'],
+  evidence:'Guidance, not new research. Funding figures are as shown on the EEF page; check the DfE grant conditions before relying on them.',
+  sowhat:'The reflection and monitoring tool may be a handy structure for reviewing a strategy mid-year.'},
+ {topic:'Pupil Premium & disadvantage', type:'Report', title:'EPI Annual Report 2026: the disadvantage gap in 2025', source:'Education Policy Institute', published:'2026',
+  url:'https://epi.org.uk/annual-report-es-2026',
+  summary:'EPI\'s annual tracker finds the disadvantage gap remains above its 2019 level at both key stage 2 and GCSE, with sharp differences between regions.',
+  findings:['Key stage 2: the gap was 10.0 months of learning in 2025, up from 9.2 months in 2019 and unchanged from 2024.','GCSE: the gap was 19.0 months in 2025, up from 18 months in 2019 (18.8 in 2024).','London had the smallest GCSE gap (10.8 months) but its gap grew more than any other region between 2024 and 2025.','The West Midlands had the second-smallest gap at every phase and was the only region whose key stage 2 gap narrowed since 2019.','The South East and South West saw some of the largest widening at key stage 2 since 2019.'],
+  evidence:'Analysis of national data (2025 results) by a respected think tank. Figures are taken from the report summary page; check the full report before quoting. Exact publication date was not stated.',
+  sowhat:'Useful context for why the gap persists after the pandemic, and for how much regional variation there is.'},
+ {topic:'Leadership & workforce', type:'Survey / analysis', title:'Sustainable School Leadership UK Survey Report 2025', source:'Universities of Warwick and Nottingham (ESRC-supported)', published:'2025-09-15',
+  url:'https://warwick.ac.uk/news/pressreleases/action_needed_as',
+  summary:'The largest UK survey of school leaders to date reports high strain, with many leaders feeling underprepared for headship and valuing mentoring and peer networks above formal qualifications.',
+  findings:['Over 1,600 school leaders across England, Scotland and Northern Ireland took part.','Almost half of senior leaders said they feel burned out often.','About 15% of headteachers plan to leave early; most intend to stay for the next few years.','Leaders\' time goes mostly on administration, safeguarding, staffing and compliance, leaving little for curriculum and teaching improvement.','Half of deputy heads and vice principals said they would consider headship.','Many felt underprepared when they started as head; informal learning, mentoring and peer networks were rated above formal qualifications.'],
+  evidence:'Large self-report survey, so it shows leaders\' perceptions rather than causes. Sample is leaders who chose to respond.',
+  sowhat:'Worth knowing if you are thinking about leadership routes: leaders themselves say mentoring and networks mattered more than formal qualifications.'},
+ {topic:'Adaptive teaching & inclusion', type:'Systematic review', title:'Adaptive learning, instruction and teaching in schools: a systematic review', source:'Bach, Hofer & Bichler (Learning and Instruction)', published:'2025',
+  url:'https://epub.ub.uni-muenchen.de/129142/1/1-s2.0-S1041608025001578-main.pdf',
+  summary:'A review of the research on adaptive teaching in schools finds most studies are in primary schools and in maths, and points to under-researched areas.',
+  findings:['69 publications were identified after double-screening 555 empirical articles published between 2018 and 2022.','Most research took place in elementary (primary) schools, particularly in maths.','The authors highlight under-explored areas and offer an implementation model for adaptive teaching.'],
+  evidence:'Summary based on the abstract and opening pages only; I have not read the full paper, so details of the model and the review\'s conclusions are not covered here.',
+  sowhat:'Helpful if you want the academic evidence base behind the term. It suggests evidence is thickest for primary maths and thinner elsewhere.'}
+]};
+
+/* ---------- data ---------- */
+const DEFAULT_TOPICS = ['Adaptive teaching & inclusion','Leadership & workforce','Maths','Assessment & feedback','Pupil Premium & disadvantage','Behaviour & attendance','Curriculum & pedagogy','Unsorted'];
+function normUrl(u){ try{ const x=new URL(u); x.hash=''; [...x.searchParams.keys()].filter(k=>/^utm_/i.test(k)).forEach(k=>x.searchParams.delete(k)); return x.href.replace(/\/$/,'').toLowerCase(); }catch(e){ return u.toLowerCase(); } }
+function hash(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36); }
+function fixUrl(u){ u=(u||'').trim(); if(!u) return ''; if(/^https?:\/\//i.test(u)) return u; if(/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/i.test(u)) return 'https://'+u; return ''; }
+const str = (v,n=2000) => (typeof v==='string' ? v.trim().slice(0,n) : '');
+
+function ensureTopic(name){
+  let t = state.topics.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!t){ t={name,colour:PALETTE[state.topics.length%PALETTE.length]}; state.topics.push(t); }
+  return t.name;
+}
+function makeItem(raw){
+  const title = str(raw.title,300); if(!title) return null;
+  const url = fixUrl(raw.url);
+  const it = {
+    id: url ? 'u'+hash(normUrl(url)) : 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+    topic: ensureTopic(str(raw.topic,80)||'Unsorted'), type: str(raw.type,40)||'Report', title, source: str(raw.source,200),
+    published: str(raw.published,20), url, more: (Array.isArray(raw.more)?raw.more:[]).map(m=>({label:str(m.label,60)||'Link',url:fixUrl(m.url)})).filter(m=>m.url),
+    summary: str(raw.summary,1200), findings: (Array.isArray(raw.findings)?raw.findings:[]).map(f=>str(f,500)).filter(Boolean).slice(0,12),
+    evidence: str(raw.evidence,800), sowhat: str(raw.sowhat,800), note:'', read:false, starred:false, added: new Date().toISOString().slice(0,10)
+  };
+  return it;
+}
+function merge(obj){
+  const arr = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.items) ? obj.items : null);
+  if(!arr) throw new Error('No items found');
+  if(obj && Array.isArray(obj.topics)) obj.topics.forEach(t=>{ if(t&&t.name){ const n=ensureTopic(String(t.name)); if(/^#[0-9a-f]{6}$/i.test(t.colour||'')) state.topics.find(x=>x.name===n).colour=t.colour; } });
+  const have = new Set(state.items.map(i=>i.url?normUrl(i.url):'#'+i.id));
+  let added=0, skipped=0;
+  arr.forEach(raw=>{
+    const it = makeItem(raw||{}); if(!it){ skipped++; return; }
+    const k = it.url ? normUrl(it.url) : '#'+it.id;
+    if(have.has(k) || state.dismissed.includes(k)){ skipped++; return; }
+    have.add(k);
+    if(raw.read===true||raw.starred===true||raw.note){ it.read=!!raw.read; it.starred=!!raw.starred; it.note=str(raw.note,2000); } // backups keep your state
+    if(raw.added && /^\d{4}-\d{2}-\d{2}$/.test(raw.added)) it.added=raw.added;
+    state.items.push(it); added++;
+  });
+  if(obj && !Array.isArray(obj) && /^\d{4}-\d{2}-\d{2}$/.test(obj.digest||'')) state.lastDigest = obj.digest;
+  else if(added) state.lastDigest = new Date().toISOString().slice(0,10);
+  save(); return {added,skipped};
+}
+function valid(o){ if(!(o && Array.isArray(o.topics) && Array.isArray(o.items))) return false; o.merged=o.merged||[]; o.dismissed=o.dismissed||[]; return true; }
+function fresh(){
+  state = {topics:DEFAULT_TOPICS.map((n,i)=>({name:n,colour:PALETTE[i%PALETTE.length]})), items:[], lastDigest:'', merged:[], dismissed:[]};
+  merge(FIRST_DIGEST);
+  return state;
+}
+let state = null;
+function load(){
+  let local=null, seed=null;
+  try{ const t=localStorage.getItem(KEY); if(t){ const o=JSON.parse(t); if(valid(o)) local=o; } }catch(e){}
+  try{ const t=document.getElementById('seed').textContent.trim(); if(t && t!=='null'){ const o=JSON.parse(t); if(valid(o)) seed=o; } }catch(e){}
+  if(seed && (!local || (seed._saved||0)>(local._saved||0))){ load.fromFile=true; return seed; }
+  return local || fresh();
+}
+function save(){ if(!state) return; state._saved=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast('Could not save in this browser. Use Save copy to keep your feed.'); } }
+state = load();
+
+/* ---------- view ---------- */
+const ui = {topic:'__all', q:'', unreadOnly:false, sort:'published', open:new Set()};
+const colourOf = n => (state.topics.find(t=>t.name===n)||{colour:'#94a3b8'}).colour;
+function fmtPub(p){
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let m;
+  if((m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p))) return +m[3]+' '+M[+m[2]-1]+' '+m[1];
+  if((m=/^(\d{4})-(\d{2})$/.exec(p))) return M[+m[2]-1]+' '+m[1];
+  return p||'date not stated';
+}
+const sortKey = p => { p=p||''; return p.length===4 ? p+'-00-00' : p.length===7 ? p+'-00' : p; };
+function visible(){
+  const q = ui.q.trim().toLowerCase();
+  let list = state.items.filter(i=>{
+    if(ui.topic==='__unread' && i.read) return false;
+    if(ui.topic==='__star' && !i.starred) return false;
+    if(!ui.topic.startsWith('__') && i.topic!==ui.topic) return false;
+    if(ui.unreadOnly && i.read) return false;
+    if(q){ const hay=[i.title,i.summary,i.source,i.topic,i.type,i.note,i.evidence,i.sowhat,...i.findings].join(' ').toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+  list.sort((a,b)=> ui.sort==='added' ? (b.added.localeCompare(a.added) || sortKey(b.published).localeCompare(sortKey(a.published))) : (sortKey(b.published).localeCompare(sortKey(a.published)) || b.added.localeCompare(a.added)));
+  return list;
+}
+function render(){
+  $('#sub').textContent = (state.items.length+' items') + (state.lastDigest ? ' · last digest '+fmtPub(state.lastDigest) : '');
+  // nav
+  const nav = $('#nav'); nav.replaceChildren();
+  const nb = (key,label,count,colour)=>nav.append(el('button',{class:'navbtn'+(ui.topic===key?' on':''),onclick:()=>{ui.topic=key;render();}},
+    colour?el('span',{class:'dot',style:'background:'+colour}):null, el('span',{class:'nm'},label), count!=null?el('span',{class:'ct'},String(count)):null));
+  nb('__all','All items',state.items.length);
+  nb('__unread','Unread',state.items.filter(i=>!i.read).length);
+  nb('__star','Starred ★',state.items.filter(i=>i.starred).length);
+  nav.append(el('hr'));
+  state.topics.forEach(t=>{ const its=state.items.filter(i=>i.topic===t.name); if(!its.length && t.name==='Unsorted') return; nb(t.name,t.name,its.filter(i=>!i.read).length?its.filter(i=>!i.read).length+' new / '+its.length:its.length,t.colour); });
+  // main
+  const main = $('#main'); main.replaceChildren();
+  main.append(el('div',{class:'bar'},
+    el('input',{type:'search',placeholder:'Search titles, findings, notes…',value:ui.q,oninput:e=>{ui.q=e.target.value;renderList();}}),
+    el('label',{class:'chk'},el('input',Object.assign({type:'checkbox',onchange:e=>{ui.unreadOnly=e.target.checked;renderList();}},ui.unreadOnly?{checked:true}:{})),'Unread only'),
+    el('select',{onchange:e=>{ui.sort=e.target.value;renderList();}},el('option',Object.assign({value:'published'},ui.sort==='published'?{selected:true}:{}),'Newest published'),el('option',Object.assign({value:'added'},ui.sort==='added'?{selected:true}:{}),'Recently added'))));
+  main.append(el('div',{id:'list'}));
+  renderList();
+}
+function renderList(){
+  const box = $('#list'); box.replaceChildren();
+  const list = visible();
+  if(!list.length){ box.append(el('div',{class:'empty'},state.items.length?'Nothing matches. Try another topic or search.':'No items yet. Use Import digest or Add item.')); return; }
+  list.forEach(i=>box.append(card(i)));
+}
+function card(i){
+  const open = ui.open.has(i.id), c = colourOf(i.topic);
+  const head = el('div',{class:'head'},
+    el('span',{class:'pill',style:`background:${c};color:${ink(c)}`},i.topic), el('span',{class:'tag'},i.type), i.read?null:el('span',{class:'tag',style:'color:var(--accent);border-color:var(--accent)'},'New'),
+    el('button',{class:'star'+(i.starred?' on':''),title:'Star',onclick:()=>{i.starred=!i.starred;save();render();}},i.starred?'★':'☆'));
+  const title = el('h3',{onclick:()=>{ if(ui.open.has(i.id)) ui.open.delete(i.id); else { ui.open.add(i.id); if(!i.read){ i.read=true; save(); } } render(); }},i.title);
+  const node = el('article',{class:'item'+(i.read?'':' unread')},head,title,
+    el('div',{class:'meta'},[i.source,fmtPub(i.published)].filter(Boolean).join(' · ')),
+    i.summary?el('p',{class:'summary'},i.summary):null);
+  if(!open){ node.append(el('div',{style:'margin-top:8px'},el('button',{class:'btn sm',onclick:()=>{ui.open.add(i.id); if(!i.read){i.read=true;save();} render();}},'Key findings ▾'))); return node; }
+  const more = el('div',{class:'more'});
+  if(i.findings.length) more.append(el('div',{},el('b',{style:'font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)'},'Key findings'),el('ul',{},i.findings.map(f=>el('li',{},f)))));
+  if(i.evidence) more.append(el('div',{class:'box caveat'},el('b',{},'Evidence & caveats'),i.evidence));
+  if(i.sowhat) more.append(el('div',{class:'box'},el('b',{},'What it might mean for you'),i.sowhat));
+  const links = el('div',{class:'acts'});
+  if(i.url) links.append(el('a',{class:'open',href:i.url,target:'_blank',rel:'noopener noreferrer'},'Open source ↗'));
+  i.more.forEach(m=>links.append(el('a',{class:'open',href:m.url,target:'_blank',rel:'noopener noreferrer'},m.label+' ↗')));
+  more.append(links);
+  const note = el('textarea',{placeholder:'Your notes (e.g. ideas for staff meeting, link to a unit)…',onchange:e=>{i.note=e.target.value;save();toast('Note saved');}},i.note||'');
+  more.append(el('label',{},'My notes',note));
+  const sel = el('select',{onchange:e=>{i.topic=e.target.value;save();render();}},state.topics.map(t=>el('option',Object.assign({value:t.name},t.name===i.topic?{selected:true}:{}),t.name)));
+  more.append(el('div',{class:'acts'},
+    el('button',{class:'btn sm',onclick:()=>{ui.open.delete(i.id);render();}},'Collapse ▴'),
+    el('button',{class:'btn sm',onclick:()=>{i.read=!i.read;save();render();}},i.read?'Mark unread':'Mark read'),
+    el('span',{class:'muted'},'Topic:'),sel,
+    el('button',{class:'btn sm',onclick:()=>itemForm(i)},'Edit'),
+    el('button',{class:'btn sm danger',onclick:()=>{ if(confirm('Delete this item?')){ if(i.url) state.dismissed.push(normUrl(i.url)); state.items=state.items.filter(x=>x!==i); save(); render(); toast('Deleted.'); } }},'Delete')));
+  node.append(more); return node;
+}
+
+/* ---------- dialogs ---------- */
+const dlg = $('#dlg'); dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+function shell(title,body,foot){ dlg.replaceChildren(el('div',{class:'dh'},el('h3',{},title)),el('div',{class:'db'},body),el('div',{class:'df'},foot)); dlg.showModal(); }
+
+function itemForm(item){
+  const it = clone(item || {topic:(state.topics.find(t=>t.name===ui.topic)||{name:'Unsorted'}).name,type:'Report',findings:[],more:[],published:''});
+  const f = {
+    title:el('input',{value:it.title||'',placeholder:'Title'}), url:el('input',{value:it.url||'',placeholder:'https://…'}),
+    source:el('input',{value:it.source||'',placeholder:'e.g. EEF, DfE, journal'}), published:el('input',{value:it.published||'',placeholder:'2026-11-26, 2026-11 or 2026'}),
+    topic:el('select',{},state.topics.map(t=>el('option',Object.assign({value:t.name},t.name===it.topic?{selected:true}:{}),t.name))),
+    type:el('select',{},TYPES.map(t=>el('option',Object.assign({value:t},t===it.type?{selected:true}:{}),t))),
+    summary:el('textarea',{},it.summary||''), findings:el('textarea',{placeholder:'One finding per line'},(it.findings||[]).join('\n')),
+    evidence:el('textarea',{placeholder:'Study type, sample size, limits'},it.evidence||''), sowhat:el('textarea',{},it.sowhat||'')
+  };
+  const L=(t,n)=>el('label',{},t,n);
+  shell(item?'Edit item':'Add item',[L('Title',f.title),L('Link',f.url),el('div',{class:'two'},L('Source',f.source),L('Published',f.published)),el('div',{class:'two'},L('Topic',f.topic),L('Type',f.type)),
+    L('Summary',f.summary),L('Key findings',f.findings),L('Evidence & caveats',f.evidence),L('What it might mean for you',f.sowhat)],
+    [el('button',{class:'btn',onclick:()=>dlg.close()},'Cancel'),el('button',{class:'btn primary',onclick:()=>{
+      const raw={title:f.title.value,url:f.url.value,source:f.source.value,published:f.published.value.trim(),topic:f.topic.value,type:f.type.value,summary:f.summary.value,findings:f.findings.value.split('\n'),evidence:f.evidence.value,sowhat:f.sowhat.value,more:it.more};
+      if(!raw.title.trim()){ toast('Please add a title.'); return; }
+      if(raw.url.trim() && !fixUrl(raw.url)){ toast('That link does not look right.'); return; }
+      const made = makeItem(raw);
+      if(item){ Object.assign(item,{...made,id:item.id,note:item.note,read:item.read,starred:item.starred,added:item.added}); }
+      else {
+        if(made.url && state.items.some(x=>x.url && normUrl(x.url)===normUrl(made.url))){ toast('That link is already in your feed.'); return; }
+        made.read=true; state.items.push(made); ui.open.add(made.id);
+      }
+      save(); dlg.close(); render();
+    }},'Save')]);
+}
+
+function importForm(){
+  const file = el('input',{type:'file',accept:'.json,application/json'}), paste = el('textarea',{placeholder:'…or paste digest text here',style:'min-height:110px'});
+  function run(text){
+    try{ const r = merge(JSON.parse(text)); dlg.close(); render(); toast('Added '+r.added+' new item'+(r.added===1?'':'s')+(r.skipped?' ('+r.skipped+' already in your feed or skipped)':'')+'.'); }
+    catch(e){ toast('That does not look like a digest file.'); }
+  }
+  file.addEventListener('change',()=>{ const f=file.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>run(rd.result); rd.readAsText(f); });
+  shell('Import digest',[el('div',{class:'muted'},'Choose the weekly digest file (digest-….json), or a backup you saved earlier. Items already in your feed are skipped, and your notes and stars are never overwritten.'),file,paste],
+    [el('button',{class:'btn',onclick:()=>dlg.close()},'Cancel'),el('button',{class:'btn primary',onclick:()=>{ if(paste.value.trim()) run(paste.value); else toast('Choose a file or paste text first.'); }},'Import pasted text')]);
+}
+
+function topicsForm(){
+  const draft = clone(state.topics).map(t=>({...t,orig:t.name}));
+  const box = el('div',{style:'display:flex;flex-direction:column;gap:6px'});
+  function draw(){
+    box.replaceChildren();
+    draft.forEach((t,i)=>box.append(el('div',{class:'trow'},
+      el('input',{value:t.name,oninput:e=>{t.name=e.target.value;}}),
+      el('input',{type:'color',value:t.colour,oninput:e=>{t.colour=e.target.value;}}),
+      el('button',{class:'btn danger',title:'Remove (its items move to Unsorted)',onclick:()=>{draft.splice(i,1);draw();}},'✕'))));
+    box.append(el('div',{},el('button',{class:'btn',onclick:()=>{draft.push({name:'',colour:PALETTE[draft.length%PALETTE.length],orig:null});draw();}},'+ Topic')));
+  }
+  draw();
+  shell('Topics',[el('div',{class:'muted'},'Rename topics, change colours, add new ones. New digests can create topics too. Removing a topic moves its items to "Unsorted".'),box,
+    el('div',{},el('div',{class:'muted',style:'margin-bottom:6px'},'Backup'),el('button',{class:'btn',onclick:()=>{
+      const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+      const a=el('a',{href:URL.createObjectURL(blob),download:'research-feed-backup.json'}); document.body.append(a); a.click(); a.remove();
+    }},'Download backup (re-import it with Import digest)'))],
+    [el('button',{class:'btn',onclick:()=>dlg.close()},'Cancel'),el('button',{class:'btn primary',onclick:()=>{
+      const names=draft.map(t=>t.name.trim()).filter(Boolean);
+      if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){ toast('Two topics have the same name.'); return; }
+      const map={}; draft.forEach(t=>{ if(t.orig && t.name.trim()) map[t.orig]=t.name.trim(); });
+      state.items.forEach(i=>{ i.topic = map[i.topic] || 'Unsorted'; });
+      state.topics = draft.filter(t=>t.name.trim()).map(t=>({name:t.name.trim(),colour:t.colour}));
+      ensureTopic('Unsorted');
+      if(ui.topic && !ui.topic.startsWith('__')) ui.topic = map[ui.topic] || '__all';
+      save(); dlg.close(); render();
+    }},'Save')]);
+}
+
+/* ---------- portable copy ---------- */
+function savePortable(){
+  const data = clone(state); data._saved = Date.now();
+  const json = JSON.stringify(data).replace(/</g,function(){ return '\\u003c'; });
+  const html = SOURCE.replace(/(<script id="seed"[^>]*>)[\s\S]*?(<\/script>)/,function(m,a,b){ return a+json+b; });
+  const a = el('a',{href:URL.createObjectURL(new Blob([html],{type:'text/html'})),download:'research-feed-'+new Date().toISOString().slice(0,10)+'.html'});
+  document.body.append(a); a.click(); a.remove();
+  toast('Saved. Open that file on any PC and your feed is already inside it.');
+}
+
+$('#bAdd').onclick=()=>itemForm(null); $('#bImport').onclick=importForm; $('#bTopics').onclick=topicsForm; $('#bCopy').onclick=savePortable;
+/* ---------- automatic weekly digests (only when the page is hosted, e.g. GitHub Pages) ---------- */
+async function syncRemote(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  try{
+    const r = await fetch('digests/index.json',{cache:'no-store'}); if(!r.ok) return;
+    const idx = await r.json();
+    const files = (Array.isArray(idx) ? idx : (idx.files||[])).filter(f=>/^[\w.-]+\.json$/.test(f) && f!=='index.json');
+    let added = 0;
+    for(const f of files){
+      if(state.merged.includes(f)) continue;
+      try{
+        const rr = await fetch('digests/'+f,{cache:'no-store'}); if(!rr.ok) continue;
+        added += merge(await rr.json()).added; state.merged.push(f);
+      }catch(e){}
+    }
+    save();
+    if(added){ render(); toast(added+' new item'+(added===1?'':'s')+' from the latest digest.'); }
+  }catch(e){}
+}
+
+render();
+syncRemote();
+if(load.fromFile){ save(); toast('Loaded the feed saved inside this file.'); }
+</script>
+</body>
+</html>
